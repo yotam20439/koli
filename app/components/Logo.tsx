@@ -2,12 +2,14 @@ import Link from "next/link";
 import { PRODUCT_NAME } from "@/lib/content";
 
 /** The mark: the brand dot "speaking" — two sound waves flowing toward the wordmark (RTL). */
-export function LogoMark({ size = 30 }: { size?: number }) {
+export function LogoMark({ size = 34 }: { size?: number }) {
   return (
     <svg
       width={size}
-      height={(size * 28) / 26}
-      viewBox="10 0 26 28"
+      height={(size * 32) / 30}
+      viewBox="8 -2 30 32"
+      overflow="visible"
+      style={{ overflow: "visible" }}
       fill="none"
       aria-hidden
       className="logo-mark"
