@@ -5,6 +5,8 @@ import { usePathname } from "next/navigation";
 const LINKS = [
   { href: "/app", label: "כתיבת פוסט" },
   { href: "/app/calendar", label: "לוח חודשי" },
+  { href: "/app/drafts", label: "טיוטות" },
+  { href: "/app/page-posts", label: "העמוד שלי" },
   { href: "/app/profile", label: "הפרופיל שלי" },
 ];
 

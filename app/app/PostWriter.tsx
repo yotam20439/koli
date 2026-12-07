@@ -3,6 +3,7 @@ import { useState } from "react";
 import { REFINES, TEMPLATES } from "@/lib/content";
 import { useAction } from "./useAction";
 import { CopyButton } from "./CopyButton";
+import { SaveDraftButton } from "./SaveDraftButton";
 
 export function PostWriter({ initialTopic, initialTemplate }: { initialTopic: string; initialTemplate: string }) {
   const [template, setTemplate] = useState(TEMPLATES.some((t) => t.id === initialTemplate) ? initialTemplate : "tip");
@@ -73,6 +74,7 @@ export function PostWriter({ initialTopic, initialTemplate }: { initialTopic: st
               <div className="result">{v}</div>
               <div className="result-actions">
                 <CopyButton text={v} />
+                <SaveDraftButton key={v} text={v} />
                 {REFINES.map((r) => (
                   <button key={r.id} className="btn secondary small" disabled={!!busy} onClick={() => refine(i, r.id)}>
                     {busy === `refine-${i}-${r.id}` && <span className="spinner" />}

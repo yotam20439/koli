@@ -61,6 +61,16 @@ export async function isAdmin() {
   return payload?.admin === true;
 }
 
+/** Signed, short-lived OAuth state that binds the Meta callback to the logged-in client. */
+export async function oauthState(clientId: number) {
+  return sign({ cid: clientId, purpose: "meta" }, 1);
+}
+
+export async function readOauthState(state: string) {
+  const p = await verify(state);
+  return p?.purpose === "meta" && typeof p.cid === "number" ? p.cid : null;
+}
+
 /** 8-character access code without look-alike characters. */
 export function newAccessCode() {
   const alphabet = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";

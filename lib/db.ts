@@ -30,6 +30,28 @@ CREATE TABLE IF NOT EXISTS generations (
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 CREATE INDEX IF NOT EXISTS generations_client_month ON generations (client_id, created_at);
+CREATE TABLE IF NOT EXISTS meta_connections (
+  client_id INT PRIMARY KEY REFERENCES clients(id) ON DELETE CASCADE,
+  user_token TEXT NOT NULL,
+  page_id TEXT,
+  page_name TEXT,
+  page_token TEXT,
+  ig_user_id TEXT,
+  ig_username TEXT,
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+CREATE TABLE IF NOT EXISTS drafts (
+  id SERIAL PRIMARY KEY,
+  client_id INT NOT NULL REFERENCES clients(id) ON DELETE CASCADE,
+  text TEXT NOT NULL,
+  source TEXT NOT NULL DEFAULT 'writer',
+  status TEXT NOT NULL DEFAULT 'draft',
+  fb_post_id TEXT,
+  scheduled_at TIMESTAMPTZ,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+CREATE INDEX IF NOT EXISTS drafts_client ON drafts (client_id, created_at);
 CREATE TABLE IF NOT EXISTS leads (
   id SERIAL PRIMARY KEY,
   name TEXT NOT NULL,

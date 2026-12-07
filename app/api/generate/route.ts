@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { logGeneration } from "@/lib/db";
-import { writePosts, refinePost, monthlyCalendar } from "@/lib/ai";
+import { writePosts, refinePost, monthlyCalendar, analyzePosts, improvePost } from "@/lib/ai";
+import { MetaError, facebookPosts, getConnection, instagramPosts } from "@/lib/meta";
 import { REFINES, TEMPLATES } from "@/lib/content";
 import { failed, requireClient } from "@/lib/guard";
 
@@ -42,8 +43,28 @@ export async function POST(req: Request) {
       return NextResponse.json({ text, used: g.used + 1 });
     }
 
+    if (body.action === "improve") {
+      const text = String(body.text ?? "").slice(0, 6000);
+      if (!text) return NextResponse.json({ error: "אין טקסט" }, { status: 400 });
+      const result = await improvePost(profile, text);
+      await logGeneration(g.client.id, "improve", {}, result);
+      return NextResponse.json({ text: result, used: g.used + 1 });
+    }
+
+    if (body.action === "analyze") {
+      const conn = await getConnection(g.client.id);
+      if (!conn?.page_id) return NextResponse.json({ error: "צריך קודם לחבר עמוד" }, { status: 400 });
+      const [fb, ig] = await Promise.all([facebookPosts(conn, 15), instagramPosts(conn, 15)]);
+      const posts = [...fb, ...ig];
+      if (posts.length < 3) return NextResponse.json({ error: "צריך לפחות 3 פוסטים עם טקסט כדי לנתח" }, { status: 400 });
+      const text = await analyzePosts(profile, posts);
+      await logGeneration(g.client.id, "analyze", { count: posts.length }, text);
+      return NextResponse.json({ text, used: g.used + 1 });
+    }
+
     return NextResponse.json({ error: "פעולה לא מוכרת" }, { status: 400 });
   } catch (e) {
+    if (e instanceof MetaError) return NextResponse.json({ error: e.message }, { status: 502 });
     return failed(e);
   }
 }

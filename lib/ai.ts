@@ -119,7 +119,61 @@ ${notes ? `אירועים והערות לחודש הזה: ${notes}\n` : ""}
   );
 }
 
+// ---------- 3. Learning from the page's real posts ----------
+
+export type PostForAnalysis = { network: string; text: string; created: string; likes: number; comments: number; shares?: number };
+
+export async function analyzePosts(p: Profile, posts: PostForAnalysis[]) {
+  if (DEMO_MODE) return demoAnalysis(posts.length);
+  const list = posts
+    .map(
+      (x, i) =>
+        `### פוסט ${i + 1} (${x.network}, ${x.created.slice(0, 10)}) · לייקים ${x.likes} · תגובות ${x.comments}${x.shares != null ? ` · שיתופים ${x.shares}` : ""}\n${x.text}`,
+    )
+    .join("\n\n");
+  return ask(
+    assistantSystem(p),
+    `אלה הפוסטים האחרונים של העסק עם נתוני המעורבות שלהם:
+
+${list}
+
+כתוב ניתוח קצר ומעשי, בעברית, במבנה הזה:
+## מה עובד
+2–3 דפוסים שחוזרים בפוסטים עם המעורבות הגבוהה ביותר. ציין לאילו פוסטים אתה מתייחס.
+## מה כדאי לשפר
+3 שיפורים ספציפיים, כל אחד במשפט או שניים, עם דוגמה מתוך פוסט אמיתי.
+## מה לנסות החודש
+3 רעיונות לפוסטים חדשים שמבוססים על מה שעבד.
+
+אל תמציא נתונים. אם יש מעט פוסטים או מעט מעורבות, אמור את זה ואל תסיק מסקנות חזקות.`,
+    2500,
+  );
+}
+
+export async function improvePost(p: Profile, text: string) {
+  if (DEMO_MODE) return `${text}\n\n(גרסת הדגמה: כאן תופיע גרסה משופרת של הפוסט)`;
+  return ask(
+    assistantSystem(p),
+    `זה פוסט שהעסק כבר פרסם:\n\n${text}\n\nכתוב גרסה משופרת שלו: פתיח חזק יותר, קול מדויק יותר לפי מדריך הקול, והנעה ברורה לפעולה. שמור על הרעיון ועל העובדות שבו.
+החזר רק את הפוסט המשופר, בלי הסברים.`,
+  );
+}
+
 // ---------- Demo mode (no API key): realistic placeholders, no cost ----------
+
+function demoAnalysis(n: number) {
+  return `(ניתוח הדגמה של ${n} פוסטים. עם מפתח API יופיע כאן ניתוח אמיתי.)
+
+## מה עובד
+- פוסטים שפותחים בשאלה מקבלים יותר תגובות.
+
+## מה כדאי לשפר
+- להוסיף הנעה ברורה לפעולה בסוף כל פוסט.
+
+## מה לנסות החודש
+- פוסט "מיתוס מול אמת" על השאלה הנפוצה ביותר.`;
+}
+
 
 function demoProfile(a: Record<string, string>) {
   const name = a.business_name || "העסק";
