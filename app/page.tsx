@@ -109,7 +109,7 @@ export default function Home() {
         <section className="section">
           <div className="container">
             <h2 className="center">מה מקבלים</h2>
-            <div className="grid cols-2" style={{ marginTop: 32 }}>
+            <div className="grid row-4" style={{ marginTop: 32 }}>
               <div className="card">
                 <h3>{TEMPLATES.length} סוגי פוסטים מוכנים</h3>
                 <p className="muted">{TEMPLATES.map((t) => t.name).join(" · ")}</p>
