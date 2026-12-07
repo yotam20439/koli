@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Logo } from "./components/Logo";
 import { LeadForm } from "./components/LeadForm";
+import { Journey } from "./components/Journey";
 import { PRODUCT_NAME, PRODUCT_TAGLINE, TEMPLATES } from "@/lib/content";
 
 const SAMPLE_GENERIC = `🌟 רוצים להרגיש טוב יותר? 🌟
@@ -67,25 +68,11 @@ export default function Home() {
 
         <section className="section" id="how">
           <div className="container">
-            <h2 className="center">איך זה עובד</h2>
-            <p className="center muted" style={{ marginBottom: 32 }}>שלושה צעדים, ואחר כך רק לוחצים.</p>
-            <div className="grid cols-3">
-              <div className="card">
-                <div className="step-num">1</div>
-                <h3>ממלאים שאלון של 15 דקות</h3>
-                <p className="muted">על העסק, הלקוחות, ו-3–5 פוסטים שכתבתם ואתם אוהבים. מהם המערכת לומדת את הקול שלכם.</p>
-              </div>
-              <div className="card">
-                <div className="step-num">2</div>
-                <h3>{PRODUCT_NAME} בונה את הפרופיל שלכם</h3>
-                <p className="muted">מדריך קול ותקציר עסק, שאפשר לקרוא ולתקן. זה המוח שכותב בשבילכם מעכשיו.</p>
-              </div>
-              <div className="card">
-                <div className="step-num">3</div>
-                <h3>בוחרים נושא ומקבלים פוסט</h3>
-                <p className="muted">שתי גרסאות לבחירה, כפתורים לקצר, לשנות טון או פתיח, ולוח תוכן לחודש שלם.</p>
-              </div>
-            </div>
+            <h2 className="center">הדרך לפוסט המושלם</h2>
+            <p className="center muted" style={{ margin: 0 }}>
+              היכרות אחת עם העסק, ואחר כך כל פוסט הוא שלושה צעדים קצרים.
+            </p>
+            <Journey />
           </div>
         </section>
 
