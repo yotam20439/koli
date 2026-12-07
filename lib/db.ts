@@ -30,6 +30,11 @@ CREATE TABLE IF NOT EXISTS generations (
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 CREATE INDEX IF NOT EXISTS generations_client_month ON generations (client_id, created_at);
+CREATE TABLE IF NOT EXISTS questionnaire_drafts (
+  client_id INT PRIMARY KEY REFERENCES clients(id) ON DELETE CASCADE,
+  answers JSONB NOT NULL,
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
 CREATE TABLE IF NOT EXISTS meta_connections (
   client_id INT PRIMARY KEY REFERENCES clients(id) ON DELETE CASCADE,
   user_token TEXT NOT NULL,

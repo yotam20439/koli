@@ -24,6 +24,7 @@ export async function POST(req: Request) {
     );
     await query("UPDATE clients SET business_name = $1 WHERE id = $2", [answers.business_name, g.client.id]);
     await logGeneration(g.client.id, "profile", { questions: QUESTIONS.length }, voice);
+    await query("DELETE FROM questionnaire_drafts WHERE client_id = $1", [g.client.id]);
     return NextResponse.json({ ok: true });
   } catch (e) {
     return failed(e);
